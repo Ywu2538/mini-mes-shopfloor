@@ -1,0 +1,18 @@
+{
+  "name": "mini-mes-shopfloor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SuperUnknown Course Pipeline #4 — Smart Shop-Floor MES: Dispatch, Anti-Over-Report Scanning, Andon Loop, Dual-Track SN/Lot Traceability & Floor Big Screen",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "verify": "node checks/verify.mjs",
+    "verify:all": "node checks/verify.mjs --all",
+    "verify:integrity": "node checks/verify.mjs --check-integrity",
+    "test:concurrency": "node --test tests/mes-concurrency-trace.test.mjs",
+    "eval:trace": "node eval/run-eval.mjs"
+  }
+}

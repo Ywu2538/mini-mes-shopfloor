@@ -1,0 +1,47 @@
+schemaVersion: 1
+slug: mini-mes-shopfloor
+title: 智能车间 MES：工单派工、扫码防超报与 SN/批次双轨质量追溯系统
+benchmark: 对标 Carbon (2.9k+★) · InvenTree (8.1k+★) · 离散制造 MES
+repoName: mini-mes-shopfloor
+ciWorkflow: course-check.yml
+modules:
+  - id: mes-prd
+    stage: planning
+    ciJob: check-01-prd
+    needs: []
+  - id: mes-ui-design
+    stage: design
+    ciJob: check-02a-ui-design
+    needs: [mes-prd]
+  - id: mes-contract-er
+    stage: design
+    ciJob: check-02b-contract
+    needs: [mes-prd]
+  - id: mes-be-bootstrap
+    stage: infra
+    ciJob: check-03a-be-boot
+    needs: [mes-contract-er]
+  - id: mes-fe-bootstrap
+    stage: infra
+    ciJob: check-03b-fe-boot
+    needs: [mes-ui-design]
+  - id: mes-workorder-report
+    stage: dev
+    ciJob: check-04a-report
+    needs: [mes-be-bootstrap]
+  - id: mes-quality-trace
+    stage: dev
+    ciJob: check-04b-trace
+    needs: [mes-be-bootstrap, mes-workorder-report]
+  - id: mes-shopfloor-app
+    stage: dev
+    ciJob: check-04c-console
+    needs: [mes-fe-bootstrap, mes-be-bootstrap]
+  - id: mes-concurrency-trace-eval
+    stage: verify
+    ciJob: check-05-eval
+    needs: [mes-quality-trace, mes-shopfloor-app]
+  - id: mes-docker-release
+    stage: release
+    ciJob: check-06-release
+    needs: [mes-concurrency-trace-eval]
