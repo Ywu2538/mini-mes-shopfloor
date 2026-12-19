@@ -1,2 +1,67 @@
-/* TODO (mes-fe-bootstrap step 2): 编写浅色精益工作台与暗色大屏双形态样式表 */
-body { margin: 0; }
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --green: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; }
+.hidden { display: none !important; }
+
+.mes-shell { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; overflow: hidden; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; background: var(--card); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand small { display: block; color: var(--muted); font-size: 11px; }
+.mes-logo { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 800; font-size: 11px; }
+
+.mode-tabs { display: flex; gap: 6px; }
+.tab-btn, button { font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid var(--border); padding: 6px 12px; cursor: pointer; background: #fff; color: var(--text); }
+.tab-btn.active, .btn-primary { background: var(--blue); color: #fff; border-color: transparent; }
+.btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+.btn-outline { background: #fff; color: var(--text); }
+.btn-dark { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+select, input { font: inherit; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: #fff; }
+
+.alert-banner { margin: 10px 18px 0; padding: 8px 12px; border-radius: 8px; border: 1px solid #fecdd3; background: #fff1f2; color: #9f1239; }
+.mes-main { min-height: 0; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.grid-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.pad { padding: 14px; }
+.kpi { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.kpi strong { font-size: 22px; font-family: ui-monospace, monospace; }
+.blue { color: var(--blue); }
+.green { color: var(--green); }
+.rose { color: var(--rose); }
+.muted { color: var(--muted); font-size: 11px; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.head-row h2 { margin: 0; font-size: 14px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.row-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fafcff; }
+.bar { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin: 6px 0; }
+.bar-fill { height: 100%; background: var(--blue); }
+.hbars { display: flex; align-items: flex-end; gap: 12px; height: 120px; padding-top: 16px; }
+.hbar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+.hbar-fill { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: #3b82f6; }
+.trace-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Dark Industrial Floor Big Screen Mode */
+.big-screen { min-height: 0; overflow-y: auto; padding: 18px; background: #070d16; color: #e2e8f0; display: flex; flex-direction: column; gap: 14px; }
+.scr-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+.scr-head h2 { margin: 0; font-size: 16px; color: #5eead4; }
+.floors-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.floor-card { background: #0d1624; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; }
+.floor-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+.sk { background: #131f30; border-radius: 8px; padding: 8px; text-align: center; }
+.sk strong { display: block; font-size: 18px; color: #34d399; font-family: ui-monospace, monospace; }
+
+@media (max-width: 960px) {
+  .mes-shell { height: auto; overflow: visible; }
+  .kpi-row, .grid-two, .floors-grid { grid-template-columns: 1fr; }
+}

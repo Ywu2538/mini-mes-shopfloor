@@ -1,3 +1,16 @@
 {
-  "scenarios": []
+  "scenarios": [
+    { "id": "M01", "action": "create_and_dispatch", "name": "工单建单与派工流转" },
+    { "id": "M02", "action": "report_before_dispatch_block", "name": "未派工禁止报工拦截" },
+    { "id": "M03", "action": "over_report_block", "name": "超计划量报工 409 拦截" },
+    { "id": "M04", "action": "duplicate_sn_block", "name": "重复成品 SN 409 拦截" },
+    { "id": "M05", "action": "idempotent_report", "name": "相同幂等键重放不重复计数" },
+    { "id": "M06", "action": "auto_complete_on_plan", "name": "完工量等于计划量自动结单" },
+    { "id": "M07", "action": "qc_rework_scrap_split", "name": "质检不合格强制返工或报废分流" },
+    { "id": "M08", "action": "andon_invalid_jump_block", "name": "安灯异常禁止越级关闭" },
+    { "id": "M09", "action": "andon_full_loop", "name": "安灯异常四态完整闭环" },
+    { "id": "M10", "action": "trace_by_sn_upstream", "name": "按成品 SN 追溯工序与上游来源工单" },
+    { "id": "M11", "action": "recall_by_material_lot", "name": "按问题原料批次正向召回全部下游 SN" },
+    { "id": "M12", "action": "floor_big_screen_board", "name": "分楼层车间电子大屏达成率聚合" }
+  ]
 }

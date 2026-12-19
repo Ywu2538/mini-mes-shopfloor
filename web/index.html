@@ -1,6 +1,87 @@
-<!-- TODO (mes-fe-bootstrap step 1): 搭建浅色车间工作台、双轨追溯与暗色电子大屏 HTML 骨架 -->
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8" /><title>MiniMES Shopfloor</title></head>
-<body><main>TODO</main></body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniMES Shopfloor · 智能车间执行与双轨追溯系统</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="mesApp" class="mes-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mes-logo">MES</span>
+        <div>
+          <strong>MiniMES Shopfloor · 离散制造车间执行系统</strong>
+          <small id="shiftBar">早班 08:00–20:00 · 模块与焊接车间</small>
+        </div>
+      </div>
+      <nav class="mode-tabs" aria-label="视图切换">
+        <button class="tab-btn active" data-tab="home" type="button">车间工作台</button>
+        <button class="tab-btn" data-tab="trace" type="button">双轨质量追溯</button>
+        <button class="tab-btn" data-tab="board" type="button">📺 暗色车间大屏</button>
+      </nav>
+    </header>
+
+    <div id="alertBanner" class="alert-banner hidden" role="alert"></div>
+
+    <main id="view-home" class="mes-main">
+      <section class="kpi-row">
+        <div class="card kpi"><span class="muted">今日总产量</span><strong id="kpiToday" class="blue">0</strong></div>
+        <div class="card kpi"><span class="muted">计划总台数</span><strong id="kpiPlan">0</strong></div>
+        <div class="card kpi"><span class="muted">计划达成率</span><strong id="kpiRate" class="green">0%</strong></div>
+        <div class="card kpi"><span class="muted">未闭环异常</span><strong id="kpiExc" class="rose">0</strong></div>
+      </section>
+
+      <div class="grid-two">
+        <section class="card pad">
+          <div class="head-row">
+            <h2>在制工单进度与快速报工</h2>
+            <button id="stressReportBtn" class="btn-outline" type="button">20 并发防超报实测</button>
+          </div>
+          <div id="stressOut" class="muted" style="margin-bottom:8px"></div>
+          <div id="workOrderList" class="stack"></div>
+        </section>
+
+        <div class="stack">
+          <section class="card pad">
+            <div class="head-row"><h2>今日小时产出</h2><span class="muted">目标 12 台/小时</span></div>
+            <div id="hourlyBars" class="hbars"></div>
+          </section>
+
+          <section class="card pad">
+            <div class="head-row"><h2>安灯异常动态（四态闭环）</h2></div>
+            <div id="exceptionList" class="stack"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-trace" class="mes-main hidden">
+      <section class="card pad trace-bar">
+        <select id="traceMode">
+          <option value="sn">按成品序列号 SN</option>
+          <option value="lot">按生产批次号 Lot</option>
+          <option value="wo">按生产工单号 WO</option>
+        </select>
+        <input id="traceKeyword" value="SN-MOD-2612-001" placeholder="输入 SN / 批次 / 工单号" />
+        <button id="traceBtn" class="btn-primary" type="button">🔍 双向追溯</button>
+        <input id="recallLotInput" value="MAT-PCB-2612A" placeholder="输入问题原料批次" />
+        <button id="recallBtn" class="btn-danger" type="button">🚨 1秒批次召回</button>
+      </section>
+
+      <div id="recallBanner" class="card pad hidden"></div>
+      <div id="traceResult" class="grid-two"></div>
+    </main>
+
+    <main id="view-board" class="big-screen hidden">
+      <div class="scr-head">
+        <h2>📺 MiniMES 车间电子生产大屏（分楼层实时监控）</h2>
+        <button id="refreshBoardBtn" class="btn-dark" type="button">⟳ 刷新大屏</button>
+      </div>
+      <div id="floorBoardGrid" class="floors-grid"></div>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
 </html>

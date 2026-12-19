@@ -1,1 +1,21 @@
-# TODO (mes-be-bootstrap step 1): 编排 PostgreSQL 17 持久化基建与健康检查
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: mini-mes-postgres
+    environment:
+      POSTGRES_DB: mini_mes
+      POSTGRES_USER: mes
+      POSTGRES_PASSWORD: mes_dev_password
+    ports:
+      - '5434:5432'
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - mes_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mes -d mini_mes']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mes_pgdata:

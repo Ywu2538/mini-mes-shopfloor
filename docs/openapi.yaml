@@ -1,1 +1,28 @@
-# TODO (mes-contract-er step 2): 补全 OpenAPI 3.1 报工、异常、追溯与大屏接口契约
+openapi: 3.1.0
+info:
+  title: MiniMES Shopfloor API
+  version: 1.0.0
+  description: Discrete manufacturing work orders, anti-over-report scanning, Andon exception loop, dual-track traceability, and floor big-screen aggregation.
+paths:
+  /api/health:
+    get: { summary: Liveness probe, responses: { '200': { description: Healthy } } }
+  /api/master-data:
+    get: { summary: Floors, processes, and stations, responses: { '200': { description: Master data } } }
+  /api/home:
+    get: { summary: Shop-floor workbench KPIs, hourly output, and WIP progress, responses: { '200': { description: Home summary } } }
+  /api/work-orders/{orderNo}/report:
+    post:
+      summary: Scan production report with Idempotency-Key, anti-over-report & unique SN guard
+      parameters:
+        - { in: header, name: Idempotency-Key, schema: { type: string } }
+      responses:
+        '200': { description: Reported }
+        '409': { description: OVER_REPORT_BLOCKED or DUPLICATE_SN }
+  /api/exceptions:
+    post: { summary: Raise Andon shop-floor exception, responses: { '201': { description: Exception created } } }
+  /api/trace:
+    get: { summary: Dual-track trace by mode=sn|lot|wo & keyword, responses: { '200': { description: Trace lineage } } }
+  /api/recall:
+    get: { summary: Forward recall all finished SNs affected by a raw material lot, responses: { '200': { description: Recall list } } }
+  /api/board/floors:
+    get: { summary: Per-floor real-time dark big-screen board data, responses: { '200': { description: Floor boards } } }

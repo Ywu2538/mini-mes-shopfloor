@@ -1,0 +1,20 @@
+name: MiniMES Shopfloor Production CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Run 20-concurrency anti-over-report & duplicate SN suite
+        run: npm run test:concurrency
+      - name: Run 12-scenario traceability & Andon eval gate
+        run: npm run eval:trace
+      - name: Build non-root multi-stage container image
+        run: docker build -t mini-mes-shopfloor:ci .
